@@ -5,6 +5,9 @@ const {
   nativeTheme, session, powerMonitor, clipboard,
 } = require('electron');
 const fs = require('fs');
+// Electron's fs treats any path containing ".asar" as an asar archive; original-fs reads T3's server.asar as plain bytes.
+let OFS = fs;
+try { OFS = require('original-fs'); } catch {}
 const path = require('path');
 const zlib = require('zlib');
 const { pathToFileURL } = require('url');
@@ -463,35 +466,43 @@ function applyLoginItem(enabled) {
 // ------------------------------------------------------------------ T3 Code voice patch (in-app guard)
 // T3 Code updates replace resources\server.asar and silently restore the real OpenAI URL. GoftarNevis stays running
 // in the tray, so it re-applies this same-length URL swap within seconds of any T3 update.
-const T3_ASAR = process.env.T3_SERVER_ASAR || path.join(process.env.LOCALAPPDATA || '', 'Programs', 't3code', 'resources', 'server.asar');
 const T3_ORIGINAL = 'https://api.openai.com/v1/audio/transcriptions';
 const T3_LOCAL = 'http://127.0.0.1:47821/v1/audio/transcriptions';
 let lastT3AsarKey = '';
+let lastT3Error = '';
+function t3AsarPath() {
+  if (process.env.T3_SERVER_ASAR) return process.env.T3_SERVER_ASAR;
+  const local = process.env.LOCALAPPDATA || path.join(path.dirname(app.getPath('appData')), 'Local');
+  return path.join(local, 'Programs', 't3code', 'resources', 'server.asar');
+}
 function ensureT3Patch(force = false) {
+  const asar = t3AsarPath();
   try {
-    const st = fs.statSync(T3_ASAR);
+    const st = OFS.statSync(asar);
     const key = st.size + ':' + st.mtimeMs;
     if (!force && key === lastT3AsarKey) return;
-    const buf = fs.readFileSync(T3_ASAR);
+    lastT3Error = '';
+    const buf = OFS.readFileSync(asar);
     const orig = Buffer.from(T3_ORIGINAL, 'latin1');
     const local = Buffer.from(T3_LOCAL, 'latin1');
     if (orig.length !== local.length) return;
     const idx = buf.indexOf(orig);
     if (idx < 0) {
-      if (buf.indexOf(local) >= 0) { lastT3AsarKey = key; return; }
-      log('t3 patch: layout not recognized (T3 bundle changed?)');
+      if (buf.indexOf(local) >= 0) { lastT3AsarKey = key; if (force) log('t3 patch: already applied in ' + asar); return; }
+      log('t3 patch: layout not recognized in ' + asar);
       lastT3AsarKey = key; return;
     }
-    if (buf.indexOf(orig, idx + 1) >= 0) { log('t3 patch: multiple matches, skipped'); lastT3AsarKey = key; return; }
+    if (buf.indexOf(orig, idx + 1) >= 0) { log('t3 patch: multiple matches in ' + asar + ', skipped'); lastT3AsarKey = key; return; }
     const prefix = buf.subarray(Math.max(0, idx - 24), idx).toString('latin1');
     if (!prefix.includes('openai:{url:`')) { log('t3 patch: match not in speech URL table, skipped'); lastT3AsarKey = key; return; }
     local.copy(buf, idx);
-    fs.writeFileSync(T3_ASAR, buf);
+    OFS.writeFileSync(asar, buf);
     lastT3AsarKey = '';
-    log('t3 patch applied to ' + T3_ASAR);
+    log('t3 patch applied to ' + asar);
   } catch (err) {
     lastT3AsarKey = '';
-    if (force && err && err.code !== 'ENOENT') log('t3 patch skipped: ' + (err && err.message || err));
+    const msg = String(err && err.message || err);
+    if (msg !== lastT3Error) { lastT3Error = msg; log('t3 patch error (' + asar + '): ' + msg); }
   }
 }
 function startT3PatchGuard() {
