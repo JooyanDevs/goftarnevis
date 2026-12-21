@@ -460,6 +460,45 @@ function applyLoginItem(enabled) {
   catch (err) { log('login item failed: ' + err.message); }
 }
 
+// ------------------------------------------------------------------ T3 Code voice patch (in-app guard)
+// T3 Code updates replace resources\server.asar and silently restore the real OpenAI URL. GoftarNevis stays running
+// in the tray, so it re-applies this same-length URL swap within seconds of any T3 update.
+const T3_ASAR = process.env.T3_SERVER_ASAR || path.join(process.env.LOCALAPPDATA || '', 'Programs', 't3code', 'resources', 'server.asar');
+const T3_ORIGINAL = 'https://api.openai.com/v1/audio/transcriptions';
+const T3_LOCAL = 'http://127.0.0.1:47821/v1/audio/transcriptions';
+let lastT3AsarKey = '';
+function ensureT3Patch(force = false) {
+  try {
+    const st = fs.statSync(T3_ASAR);
+    const key = st.size + ':' + st.mtimeMs;
+    if (!force && key === lastT3AsarKey) return;
+    const buf = fs.readFileSync(T3_ASAR);
+    const orig = Buffer.from(T3_ORIGINAL, 'latin1');
+    const local = Buffer.from(T3_LOCAL, 'latin1');
+    if (orig.length !== local.length) return;
+    const idx = buf.indexOf(orig);
+    if (idx < 0) {
+      if (buf.indexOf(local) >= 0) { lastT3AsarKey = key; return; }
+      log('t3 patch: layout not recognized (T3 bundle changed?)');
+      lastT3AsarKey = key; return;
+    }
+    if (buf.indexOf(orig, idx + 1) >= 0) { log('t3 patch: multiple matches, skipped'); lastT3AsarKey = key; return; }
+    const prefix = buf.subarray(Math.max(0, idx - 24), idx).toString('latin1');
+    if (!prefix.includes('openai:{url:`')) { log('t3 patch: match not in speech URL table, skipped'); lastT3AsarKey = key; return; }
+    local.copy(buf, idx);
+    fs.writeFileSync(T3_ASAR, buf);
+    lastT3AsarKey = '';
+    log('t3 patch applied to ' + T3_ASAR);
+  } catch (err) {
+    lastT3AsarKey = '';
+    if (force && err && err.code !== 'ENOENT') log('t3 patch skipped: ' + (err && err.message || err));
+  }
+}
+function startT3PatchGuard() {
+  ensureT3Patch(true);
+  setInterval(() => ensureT3Patch(false), 8000).unref?.();
+}
+
 // ------------------------------------------------------------------ updater
 const updater = createUpdater({
   app, getSettings: () => settings, userDataDir: USER_DATA, log,
@@ -570,6 +609,7 @@ if (!gotLock) {
       app.quit();
       return;
     }
+    startT3PatchGuard();
     createWindow(!HIDDEN_START);
     restartLocalServer();
 

@@ -1,7 +1,7 @@
 {
   "name": "goftarnevis",
   "productName": "GoftarNevis",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Offline Persian speech-to-text for Windows, powered by Telegram's TinyASR engine",
   "author": "Jooyan",
   "homepage": "https://github.com/JooyanDevs/goftarnevis",
