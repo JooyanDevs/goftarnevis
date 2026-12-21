@@ -1,0 +1,515 @@
+<!doctype html>
+<!-- GPL-3.0-or-later -->
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' blob: data:">
+  <title>گفتارنویس</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="ناوبری اصلی">
+      <div class="brand">
+        <span class="brand-mark" id="brandMark" aria-hidden="true"></span>
+        <span class="brand-name">گفتارنویس</span>
+      </div>
+
+      <nav class="nav" aria-label="بخش‌ها">
+        <button class="nav-item" type="button" data-tab="transcribe" title="تبدیل گفتار (Ctrl+1)">
+          <span class="nav-icon" data-icon="wave"></span>
+          <span class="nav-label">تبدیل گفتار</span>
+          <kbd class="nav-kbd" dir="ltr">1</kbd>
+        </button>
+        <button class="nav-item" type="button" data-tab="models" title="بسته‌های زبانی (Ctrl+2)">
+          <span class="nav-icon" data-icon="layers"></span>
+          <span class="nav-label">بسته‌های زبانی</span>
+          <kbd class="nav-kbd" dir="ltr">2</kbd>
+        </button>
+        <button class="nav-item" type="button" data-tab="settings" title="تنظیمات (Ctrl+3)">
+          <span class="nav-icon" data-icon="sliders"></span>
+          <span class="nav-label">تنظیمات</span>
+          <kbd class="nav-kbd" dir="ltr">3</kbd>
+        </button>
+        <button class="nav-item" type="button" data-tab="about" title="درباره (Ctrl+4)">
+          <span class="nav-icon" data-icon="info"></span>
+          <span class="nav-label">درباره</span>
+          <kbd class="nav-kbd" dir="ltr">4</kbd>
+        </button>
+      </nav>
+
+      <div class="side-foot">
+        <button class="dl-chip" id="dlChip" type="button" hidden title="دانلود در حال انجام است؛ برای دیدن جزئیات بزن">
+          <span class="dl-ico" data-icon="download"></span>
+          <span class="dl-body">
+            <span class="dl-name" id="dlName"></span>
+            <span class="bar bar--xs" id="dlBarWrap"><span class="bar-fill" id="dlBarFill"></span></span>
+          </span>
+          <span class="dl-pct" id="dlPct"></span>
+        </button>
+
+        <button class="side-status" id="sideStatus" type="button" data-tone="neutral" title="وضعیت نسخه و به‌روزرسانی">
+          <span class="status-dot"></span>
+          <span class="side-status-text">
+            <span class="side-version" id="sideVersion">گفتارنویس</span>
+            <span class="side-update" id="sideUpdate">در حال آماده‌سازی…</span>
+          </span>
+        </button>
+
+        <div class="engine-row" id="engineRow" data-state="loading">
+          <span class="status-dot" id="engineDot"></span>
+          <span class="engine-text" id="engineText">موتور در حال آماده‌سازی…</span>
+          <button class="icon-btn icon-btn--xs engine-retry" id="engineRetry" type="button" hidden title="تلاش دوباره برای راه‌اندازی موتور" aria-label="تلاش دوباره برای راه‌اندازی موتور" data-icon="refresh"></button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+
+      <!-- ============================== تبدیل گفتار ============================== -->
+      <section class="view view--transcribe" data-view="transcribe" aria-labelledby="hTranscribe">
+        <header class="stage-head">
+          <div class="stage-title">
+            <h1 id="hTranscribe">تبدیل گفتار</h1>
+            <p class="stage-sub">صدا را بده، متن را بگیر؛ همه‌چیز روی همین رایانه می‌ماند.</p>
+          </div>
+          <div class="segmented" id="modeSeg" role="radiogroup" aria-label="روش ورودی">
+            <span class="seg-pill" aria-hidden="true"></span>
+            <button type="button" role="radio" data-value="file" aria-checked="true" tabindex="0"><span data-icon="fileaudio" data-size="16"></span>فایل</button>
+            <button type="button" role="radio" data-value="mic" aria-checked="false" tabindex="-1"><span data-icon="mic" data-size="16"></span>میکروفون</button>
+          </div>
+        </header>
+
+        <div class="stage-bar" role="group" aria-label="زبان و مدل">
+          <label class="select-chip" title="بستهٔ زبانی">
+            <span class="select-ico" data-icon="layers" data-size="16"></span>
+            <select id="modelSelect" aria-label="بستهٔ زبانی"></select>
+            <span class="select-caret" data-icon="chevron" data-size="14"></span>
+          </label>
+          <label class="select-chip" id="variantWrap" title="گویش یا خط">
+            <span class="select-ico" data-icon="globe" data-size="16"></span>
+            <select id="variantSelect" aria-label="گویش یا خط"></select>
+            <span class="select-caret" data-icon="chevron" data-size="14"></span>
+          </label>
+          <label class="switch switch--stage" title="زبان صدا خودکار تشخیص داده شود">
+            <input type="checkbox" id="autoDetectToggle" role="switch">
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+            <span class="switch-text">تشخیص خودکار زبان</span>
+          </label>
+          <span class="stage-note" id="stageNote" hidden></span>
+        </div>
+
+        <div class="deck" id="deck" data-mode="file">
+
+          <!-- فایل: ناحیهٔ رها کردن -->
+          <div class="panel dropzone" id="dropzone">
+            <span class="corner corner--start" aria-hidden="true"></span>
+            <span class="corner corner--end" aria-hidden="true"></span>
+            <div class="drop-row">
+              <span class="drop-glyph" data-icon="upload" data-size="26"></span>
+              <div class="drop-copy">
+                <p class="drop-title">فایل صوتی یا ویدیو را اینجا رها کن</p>
+                <p class="drop-sub">یا فایل را از رایانه‌ات انتخاب کن</p>
+              </div>
+              <button class="btn btn--primary" id="btnPick" type="button">
+                <span data-icon="folder" data-size="18"></span>
+                <span>انتخاب فایل</span>
+                <kbd class="kbd" dir="ltr">Ctrl+O</kbd>
+              </button>
+            </div>
+            <p class="drop-formats">WAV، MP3، M4A، OGG، FLAC، MP4، WEBM و بیشتر</p>
+          </div>
+
+          <!-- فایل: انتخاب‌شده / در حال اجرا / خطا -->
+          <div class="panel file-card" id="fileCard" hidden>
+            <div class="file-top">
+              <span class="file-tile" data-icon="fileaudio" data-size="22"></span>
+              <div class="file-info">
+                <p class="file-name"><bdi id="fileName" dir="ltr"></bdi></p>
+                <p class="file-meta" id="fileMeta"></p>
+              </div>
+              <button class="icon-btn" id="btnRemoveFile" type="button" title="برداشتن فایل" aria-label="برداشتن فایل" data-icon="x" data-size="18"></button>
+            </div>
+
+            <div class="file-run" id="fileRun" hidden>
+              <div class="run-line">
+                <span class="run-label" id="fileRunLabel">در حال آماده‌سازی…</span>
+                <span class="run-pct" id="fileRunPct"></span>
+              </div>
+              <div class="bar" id="fileBar"><span class="bar-fill" id="fileBarFill"></span></div>
+            </div>
+
+            <div class="note note--error" id="fileError" hidden>
+              <span class="note-ico" data-icon="alert" data-size="18"></span>
+              <div class="note-body">
+                <p id="fileErrorText"></p>
+                <p class="note-detail" id="fileErrorDetail" hidden></p>
+              </div>
+            </div>
+
+            <div class="file-actions">
+              <button class="btn btn--primary btn--lg" id="btnTranscribe" type="button">
+                <span data-icon="wave" data-size="18"></span>
+                <span id="btnTranscribeLabel">رونویسی فایل</span>
+              </button>
+              <button class="btn btn--ghost" id="btnCancelRun" type="button" hidden>لغو</button>
+              <button class="btn btn--outline" id="btnGoModels" type="button" hidden>
+                <span data-icon="layers" data-size="18"></span>
+                <span>رفتن به بسته‌های زبانی</span>
+              </button>
+              <span class="file-ready-hint" id="fileReadyHint">آمادهٔ رونویسی است.</span>
+            </div>
+          </div>
+
+          <!-- میکروفون -->
+          <div class="panel mic-deck" id="micDeck" hidden>
+            <div class="mic-stage">
+              <button class="rec-btn" id="recBtn" type="button" aria-pressed="false" aria-label="شروع ضبط">
+                <span class="rec-ring" aria-hidden="true"></span>
+                <span class="rec-ico" id="recIco" data-icon="mic" data-size="34"></span>
+                <span class="rec-stop" id="recStop" aria-hidden="true"></span>
+              </button>
+              <div class="mic-side">
+                <div class="mic-head">
+                  <span class="clock" id="micClock" dir="ltr">۰۰:۰۰</span>
+                  <span class="mic-state" id="micState">آمادهٔ ضبط</span>
+                </div>
+                <div class="wave" id="wave" aria-hidden="true"></div>
+                <p class="mic-hint" id="micHint">برای شروع بزن یا <kbd class="kbd" dir="ltr">Ctrl+Shift+R</kbd> را فشار بده.</p>
+                <div class="note note--error" id="micError" hidden>
+                  <span class="note-ico" data-icon="alert" data-size="18"></span>
+                  <div class="note-body"><p id="micErrorText"></p></div>
+                  <button class="btn btn--outline btn--sm" id="micGoModels" type="button" hidden>رفتن به بسته‌های زبانی</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- برگهٔ متن -->
+        <section class="panel sheet" id="sheet" aria-labelledby="sheetTitle">
+          <header class="sheet-head">
+            <div class="sheet-head-start">
+              <h2 class="sheet-title" id="sheetTitle">متن پیاده‌شده</h2>
+              <span class="state-pill" id="sheetState" data-tone="idle"><span class="state-dot"></span><span id="sheetStateText">آماده</span></span>
+            </div>
+            <div class="sheet-meta">
+              <span class="meta-chip" id="langChip" hidden></span>
+              <span class="meta-chip" id="speedChip" hidden></span>
+              <span class="meta-chip" id="countChip" hidden></span>
+            </div>
+          </header>
+
+          <div class="sheet-body" id="sheetBody" tabindex="0" role="region" aria-label="متن رونویسی‌شده" aria-live="off"></div>
+
+          <div class="reoffer" id="reoffer" hidden>
+            <span class="reoffer-ico" data-icon="globe" data-size="18"></span>
+            <p class="reoffer-text" id="reofferText"></p>
+            <button class="btn btn--primary btn--sm" id="btnReoffer" type="button">رونویسی دوباره با زبان تشخیص‌داده‌شده</button>
+          </div>
+
+          <div class="player-row" id="playerRow" hidden>
+            <audio id="audioPlayer" preload="metadata"></audio>
+            <button class="player-btn" id="btnPlay" type="button" aria-label="پخش" title="پخش"><span id="playIco" data-icon="play" data-size="16"></span></button>
+            <div class="player-track">
+              <input type="range" id="playerSeek" min="0" max="1000" step="1" value="0" dir="ltr" aria-label="جای پخش">
+              <div class="player-times" dir="ltr"><span id="playerCur">۰۰:۰۰</span><span class="player-sep">/</span><span id="playerDur">۰۰:۰۰</span></div>
+            </div>
+            <p class="player-hint" id="playerHint">برای شنیدن از هر کلمه، روی همان کلمه بزن.</p>
+          </div>
+
+          <footer class="sheet-actions">
+            <div class="actions-main">
+              <button class="btn btn--tonal" id="btnCopy" type="button" disabled>
+                <span data-icon="copy" data-size="18"></span><span>کپی متن</span>
+              </button>
+              <button class="btn btn--soft" id="btnSaveTxt" type="button" disabled>
+                <span data-icon="save" data-size="18"></span><span>ذخیرهٔ متن</span>
+              </button>
+              <button class="btn btn--soft" id="btnSaveSrt" type="button" disabled>
+                <span data-icon="captions" data-size="18"></span><span>ذخیرهٔ SRT</span>
+              </button>
+            </div>
+            <button class="btn btn--ghost btn--danger-ghost" id="btnClear" type="button" disabled title="پاک کردن متن و شروع دوباره">
+              <span data-icon="trash" data-size="18"></span><span>پاک کردن</span>
+            </button>
+          </footer>
+        </section>
+      </section>
+
+      <!-- ============================== بسته‌های زبانی ============================== -->
+      <section class="view" data-view="models" hidden aria-labelledby="hModels">
+        <header class="page-head">
+          <div>
+            <h1 id="hModels">بسته‌های زبانی</h1>
+            <p class="page-sub">فارسی از اول نصب است. هر بسته را یک‌بار دانلود کن؛ بعد از آن آفلاین کار می‌کند.</p>
+          </div>
+          <button class="btn btn--outline" id="btnImport" type="button">
+            <span data-icon="plus" data-size="18"></span><span>افزودن فایل دستی</span>
+          </button>
+        </header>
+
+        <div class="toolbar">
+          <label class="search-field">
+            <span class="search-ico" data-icon="search" data-size="18"></span>
+            <input id="packSearch" type="search" placeholder="جست‌وجوی زبان یا نام بسته…" aria-label="جست‌وجوی بسته‌ها" autocomplete="off" spellcheck="false">
+            <button class="icon-btn icon-btn--xs search-clear" id="packSearchClear" type="button" hidden aria-label="پاک کردن جست‌وجو" title="پاک کردن جست‌وجو" data-icon="x" data-size="16"></button>
+          </label>
+          <span class="toolbar-count" id="packCount"></span>
+        </div>
+
+        <div class="panel pack-list" id="packList" aria-live="polite"></div>
+        <p class="foot-note">بسته‌ها از مخزن رسمی TinyASR روی Hugging Face دانلود می‌شوند و روی همین رایانه می‌مانند.</p>
+      </section>
+
+      <!-- ============================== تنظیمات ============================== -->
+      <section class="view" data-view="settings" hidden aria-labelledby="hSettings">
+        <header class="page-head">
+          <div>
+            <h1 id="hSettings">تنظیمات</h1>
+            <p class="page-sub">هر تغییری همان لحظه ذخیره می‌شود.</p>
+          </div>
+        </header>
+
+        <div class="settings-stack">
+          <section class="panel set-group" aria-labelledby="setLook">
+            <h2 class="set-title" id="setLook">نمای برنامه</h2>
+            <div class="set-row">
+              <div class="set-info">
+                <p class="set-label">تم</p>
+                <p class="set-help">«سیستم» از تنظیم ویندوز پیروی می‌کند.</p>
+              </div>
+              <div class="segmented segmented--theme" id="themeSeg" role="radiogroup" aria-label="تم برنامه">
+                <span class="seg-pill" aria-hidden="true"></span>
+                <button type="button" role="radio" data-value="system" aria-checked="true" tabindex="0">سیستم</button>
+                <button type="button" role="radio" data-value="light" aria-checked="false" tabindex="-1">روشن</button>
+                <button type="button" role="radio" data-value="dark" aria-checked="false" tabindex="-1">تاریک</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel set-group" aria-labelledby="setLang">
+            <h2 class="set-title" id="setLang">زبان و موتور</h2>
+            <div class="set-row">
+              <div class="set-info">
+                <p class="set-label">بستهٔ پیش‌فرض</p>
+                <p class="set-help">برای رونویسی فایل و ضبط زنده، مگر اینکه از نوار بالا بستهٔ دیگری انتخاب کنی.</p>
+              </div>
+              <label class="select-field">
+                <select id="modelDefault" aria-label="بستهٔ پیش‌فرض"></select>
+                <span class="select-caret" data-icon="chevron" data-size="14"></span>
+              </label>
+            </div>
+            <div class="set-row">
+              <div class="set-info">
+                <p class="set-label">تشخیص خودکار زبان</p>
+                <p class="set-help">زبان صدا را خودش تشخیص می‌دهد؛ اگر بستهٔ آن نصب باشد از همان استفاده می‌کند.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="autoDetectSetting" role="switch" aria-label="تشخیص خودکار زبان">
+                <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+              </label>
+            </div>
+          </section>
+
+          <section class="panel set-group" aria-labelledby="setUpdate">
+            <h2 class="set-title" id="setUpdate">به‌روزرسانی و ویندوز</h2>
+            <div class="set-row">
+              <div class="set-info">
+                <p class="set-label">به‌روزرسانی خودکار</p>
+                <p class="set-help">نسخهٔ تازه را بی‌صدا از انتشارهای گیت‌هاب می‌گیرد و نصب می‌کند.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="autoUpdate" role="switch" aria-label="به‌روزرسانی خودکار">
+                <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+              </label>
+            </div>
+            <div class="set-row">
+              <div class="set-info">
+                <p class="set-label">اجرا با ویندوز</p>
+                <p class="set-help">هنگام ورود به ویندوز، گفتارنویس در پس‌زمینه شروع می‌کند.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="startWithWindows" role="switch" aria-label="اجرا با ویندوز">
+                <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+              </label>
+            </div>
+            <div class="set-row">
+              <div class="set-info">
+                <p class="set-label">آیکون در سینی سیستم</p>
+                <p class="set-help">بستن پنجره برنامه را در سینی سیستم نگه می‌دارد تا سریع دوباره بازش کنی.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="trayEnabled" role="switch" aria-label="آیکون در سینی سیستم">
+                <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+              </label>
+            </div>
+            <div class="set-row set-row--stack">
+              <div class="update-box">
+                <div class="update-line">
+                  <span class="status-dot"></span>
+                  <p class="update-text" id="updateText">هنوز بررسی نشده است.</p>
+                </div>
+                <div class="bar bar--sm" id="updateBar" hidden><span class="bar-fill" id="updateBarFill"></span></div>
+                <div class="update-actions">
+                  <button class="btn btn--outline btn--sm" id="btnCheckUpdate" type="button">
+                    <span data-icon="refresh" data-size="16"></span><span id="btnCheckUpdateLabel">بررسی به‌روزرسانی</span>
+                  </button>
+                  <button class="btn btn--primary btn--sm" id="btnInstallUpdate" type="button" hidden>
+                    <span data-icon="download" data-size="16"></span><span>نصب به‌روزرسانی</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel set-group" aria-labelledby="setServer">
+            <h2 class="set-title" id="setServer">سرور محلی برای T3 Code</h2>
+            <div class="set-row">
+              <div class="set-info">
+                <p class="set-label">سرور محلی</p>
+                <p class="set-help">یک سرور سازگار با OpenAI روی همین رایانه؛ برای دیکتهٔ T3 Code و برنامه‌های مشابه.</p>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="localServerEnabled" role="switch" aria-label="سرور محلی">
+                <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+              </label>
+            </div>
+            <div class="set-row">
+              <div class="set-info">
+                <p class="set-label">پورت</p>
+                <p class="set-help">عددی بین ۱۰۲۴ تا ۶۵۵۳۵. بعد از تغییر، سرور دوباره راه می‌افتد.</p>
+              </div>
+              <input id="serverPort" class="input input--port" type="text" inputmode="numeric" dir="ltr" maxlength="5" autocomplete="off" spellcheck="false" aria-label="پورت سرور محلی" aria-describedby="serverPortError">
+            </div>
+            <p class="field-error" id="serverPortError" role="alert" hidden></p>
+
+            <div class="server-box">
+              <div class="server-status" id="serverStatusRow" data-tone="off">
+                <span class="status-dot"></span>
+                <p id="serverStatusText">در حال راه‌اندازی…</p>
+              </div>
+              <ul class="endpoints" aria-label="نشانی‌های سرور محلی">
+                <li>
+                  <span class="ep-label">آدرس پایه</span>
+                  <code class="ep-url" dir="ltr" data-ep="base"></code>
+                  <button class="icon-btn icon-btn--xs" type="button" data-copy-ep="base" title="کپی آدرس پایه" aria-label="کپی آدرس پایه" data-icon="copy" data-size="16"></button>
+                </li>
+                <li>
+                  <span class="ep-label">فهرست مدل‌ها</span>
+                  <span class="ep-method" dir="ltr">GET</span>
+                  <code class="ep-url" dir="ltr" data-ep="models"></code>
+                  <button class="icon-btn icon-btn--xs" type="button" data-copy-ep="models" title="کپی نشانی فهرست مدل‌ها" aria-label="کپی نشانی فهرست مدل‌ها" data-icon="copy" data-size="16"></button>
+                </li>
+                <li>
+                  <span class="ep-label">رونویسی</span>
+                  <span class="ep-method" dir="ltr">POST</span>
+                  <code class="ep-url" dir="ltr" data-ep="transcribe"></code>
+                  <button class="icon-btn icon-btn--xs" type="button" data-copy-ep="transcribe" title="کپی نشانی رونویسی" aria-label="کپی نشانی رونویسی" data-icon="copy" data-size="16"></button>
+                </li>
+              </ul>
+              <p class="server-howto">برای دیکتهٔ T3 Code: در تنظیمات T3 Code سرور گفتار را روی حالت سازگار با OpenAI بگذار، آدرس پایه را همان بالا بگذار و نام مدل را <code dir="ltr" id="serverModelExample">fa.tzf</code> بنویس (یا هر بسته‌ای که نصب کرده‌ای). صدا فقط روی همین رایانه جابه‌جا می‌شود و از دستگاه بیرون نمی‌رود.</p>
+            </div>
+          </section>
+
+          <section class="panel set-group" aria-labelledby="setInfo">
+            <h2 class="set-title" id="setInfo">اطلاعات برنامه</h2>
+            <dl class="info-list">
+              <div><dt>نسخه</dt><dd id="infoVersion">—</dd></div>
+              <div><dt>پوشهٔ داده‌ها</dt><dd><bdi dir="ltr" class="ltr-text" id="infoDataDir">—</bdi></dd></div>
+              <div>
+                <dt>منبع به‌روزرسانی</dt>
+                <dd>
+                  <button class="link-btn" id="btnFeed" type="button"><span data-icon="external" data-size="16"></span><span>صفحهٔ انتشارها در گیت‌هاب</span></button>
+                  <p class="info-feed-url"><bdi dir="ltr" id="infoFeedUrl"></bdi></p>
+                </dd>
+              </div>
+            </dl>
+          </section>
+        </div>
+      </section>
+
+      <!-- ============================== درباره ============================== -->
+      <section class="view" data-view="about" hidden aria-labelledby="hAbout">
+        <header class="page-head">
+          <div>
+            <h1 id="hAbout">دربارهٔ گفتارنویس</h1>
+            <p class="page-sub">رونویسی گفتار فارسی، آفلاین و روی همین دستگاه.</p>
+          </div>
+        </header>
+
+        <div class="about-grid">
+          <section class="panel about-story">
+            <p class="about-lead">گفتارنویس صدای تو را روی همین رایانه به متن تبدیل می‌کند؛ بدون اینترنت، بدون حساب کاربری و بدون فرستادن صدا به جایی.</p>
+            <p>برای مصاحبه، جلسه، ویدیو یا یک ویس ساده. فایل را رها کن یا میکروفون را باز کن؛ متن همان لحظه نوشته می‌شود و می‌توانی کپی کنی یا به صورت TXT و SRT ذخیره کنی.</p>
+            <ul class="facts">
+              <li>
+                <span class="fact-ico" data-icon="wifiOff" data-size="20"></span>
+                <div><p class="fact-title">آفلاین</p><p class="fact-text">تشخیص صدا کاملاً روی دستگاه انجام می‌شود. تنها اتصال شبکه، دانلود بستهٔ زبانی به خواست تو و بررسی به‌روزرسانی است.</p></div>
+              </li>
+              <li>
+                <span class="fact-ico" data-icon="userX" data-size="20"></span>
+                <div><p class="fact-title">بدون حساب</p><p class="fact-text">نه ثبت‌نام، نه ورود، نه ردیابی.</p></div>
+              </li>
+              <li>
+                <span class="fact-ico" data-icon="shield" data-size="20"></span>
+                <div><p class="fact-title">حریم خصوصی</p><p class="fact-text">صدا و متن روی رایانهٔ خودت می‌مانند؛ هیچ سروری صدای تو را نمی‌شنود.</p></div>
+              </li>
+            </ul>
+          </section>
+
+          <div class="about-side">
+            <section class="panel about-credits">
+              <h2 class="set-title">موتور و مجوزها</h2>
+              <dl class="info-list">
+                <div>
+                  <dt>موتور تشخیص گفتار</dt>
+                  <dd>
+                    <p class="credit-name">TinyASR از تلگرام</p>
+                    <div class="credit-links">
+                      <button class="link-btn" type="button" data-open-url="https://github.com/dkaraush/tinyasr"><span data-icon="external" data-size="16"></span><span>مخزن GitHub</span></button>
+                      <button class="link-btn" type="button" data-open-url="https://huggingface.co/TelegramMessenger/TinyASR"><span data-icon="external" data-size="16"></span><span>مدل‌ها در Hugging Face</span></button>
+                    </div>
+                  </dd>
+                </div>
+                <div><dt>مجوز</dt><dd>GPL-3.0</dd></div>
+                <div><dt>سازنده</dt><dd>Jooyan</dd></div>
+                <div><dt>نسخه</dt><dd id="aboutVersion">—</dd></div>
+              </dl>
+            </section>
+            <p class="about-quote">«صدا از اتاق بیرون نمی‌رود.»</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- overlay رها کردن فایل -->
+  <div class="drop-overlay" id="dropOverlay" hidden aria-hidden="true">
+    <div class="drop-overlay-card">
+      <span class="drop-overlay-ico" data-icon="upload" data-size="30"></span>
+      <p>رها کن تا رونویسی شروع شود</p>
+    </div>
+  </div>
+
+  <!-- اعلان‌ها -->
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- گفت‌وگوی تأیید -->
+  <dialog class="dialog" id="confirmDialog" aria-labelledby="dlgTitle" aria-describedby="dlgBody">
+    <div class="dialog-card">
+      <h2 class="dialog-title" id="dlgTitle"></h2>
+      <p class="dialog-body" id="dlgBody"></p>
+      <div class="dialog-actions">
+        <button class="btn btn--danger" id="dlgConfirm" type="button">حذف بسته</button>
+        <button class="btn btn--outline" id="dlgCancel" type="button">منصرف شدم</button>
+      </div>
+    </div>
+  </dialog>
+
+  <input type="file" id="fileInput" accept="audio/*,video/*,.wav,.mp3,.m4a,.ogg,.oga,.opus,.flac,.webm,.mp4,.m4v,.mov,.mkv,.aac,.amr,.wma" hidden>
+</body>
+</html>

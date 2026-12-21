@@ -1,0 +1,894 @@
+{
+  "upstream": "https://github.com/dkaraush/tinyasr",
+  "models": [
+    {
+      "file": "en-ru-uk.tzf",
+      "nameEn": "English, Russian, Ukrainian",
+      "nameFa": "انگلیسی، روسی، اوکراینی",
+      "downloadMb": 33.4,
+      "langs": [
+        "en",
+        "ru",
+        "uk"
+      ],
+      "langNamesFa": [
+        "انگلیسی",
+        "روسی",
+        "اوکراینی"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/en-ru-uk.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/en-ru-uk.tzf.gz"
+    },
+    {
+      "file": "en-es-it-pt.tzf",
+      "nameEn": "English, Spanish, Italian, Portuguese",
+      "nameFa": "انگلیسی، اسپانیایی، ایتالیایی، پرتغالی",
+      "downloadMb": 32.2,
+      "langs": [
+        "en",
+        "es",
+        "it",
+        "pt"
+      ],
+      "langNamesFa": [
+        "انگلیسی",
+        "اسپانیایی",
+        "ایتالیایی",
+        "پرتغالی"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/en-es-it-pt.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/en-es-it-pt.tzf.gz"
+    },
+    {
+      "file": "uz.tzf",
+      "nameEn": "Uzbek",
+      "nameFa": "ازبکی",
+      "downloadMb": 34.2,
+      "langs": [
+        "uz-Latn",
+        "uz-Latin-Russian",
+        "uz-Cyrl"
+      ],
+      "langNamesFa": [
+        "uz-Latn (لاتین)",
+        "uz-Latin-Russian (لاتین و روسی)",
+        "uz-Cyrl (سیریلیک)"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/uz.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/uz.tzf.gz"
+    },
+    {
+      "file": "fa.tzf",
+      "nameEn": "Persian",
+      "nameFa": "فارسی",
+      "downloadMb": 35.8,
+      "langs": [
+        "fa"
+      ],
+      "langNamesFa": [
+        "فارسی"
+      ],
+      "bundled": true,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/fa.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/fa.tzf.gz"
+    },
+    {
+      "file": "en-fa.tzf",
+      "nameEn": "Persian + English (bilingual v1)",
+      "nameFa": "فارسی و انگلیسی",
+      "downloadMb": 30.1,
+      "langs": [
+        "en",
+        "fa"
+      ],
+      "langNamesFa": [
+        "انگلیسی",
+        "فارسی"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/en-fa.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/en-fa.tzf.gz"
+    },
+    {
+      "file": "en-km.tzf",
+      "nameEn": "English, Khmer",
+      "nameFa": "انگلیسی، خمری",
+      "downloadMb": 30.1,
+      "langs": [
+        "en",
+        "km"
+      ],
+      "langNamesFa": [
+        "انگلیسی",
+        "خمری"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/en-km.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/en-km.tzf.gz"
+    },
+    {
+      "file": "ar.tzf",
+      "nameEn": "Arabic (standard + 11 dialects)",
+      "nameFa": "عربی",
+      "downloadMb": 31.3,
+      "langs": [
+        "ar",
+        "ar-EG",
+        "ar-Levantine",
+        "ar-Gulf",
+        "ar-IQ",
+        "ar-MA",
+        "ar-DZ",
+        "ar-TN",
+        "ar-LY",
+        "ar-SD",
+        "ar-YE",
+        "ar-MR"
+      ],
+      "langNamesFa": [
+        "عربی",
+        "ar-EG (مصری)",
+        "ar-Levantine (شامی)",
+        "ar-Gulf (خلیجی)",
+        "ar-IQ (عراقی)",
+        "ar-MA (مراکشی)",
+        "ar-DZ (الجزایری)",
+        "ar-TN (تونسی)",
+        "ar-LY (لیبیایی)",
+        "ar-SD (سودانی)",
+        "ar-YE (یمنی)",
+        "ar-MR (موریتانی)"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/ar.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/ar.tzf.gz"
+    },
+    {
+      "file": "id-ms.tzf",
+      "nameEn": "Indonesian, Malay",
+      "nameFa": "اندونزیایی، مالایی",
+      "downloadMb": 31.3,
+      "langs": [
+        "id",
+        "ms"
+      ],
+      "langNamesFa": [
+        "اندونزیایی",
+        "مالایی"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/id-ms.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/id-ms.tzf.gz"
+    },
+    {
+      "file": "fr-de.tzf",
+      "nameEn": "French, German",
+      "nameFa": "فرانسوی، آلمانی",
+      "downloadMb": 32.3,
+      "langs": [
+        "fr",
+        "de"
+      ],
+      "langNamesFa": [
+        "فرانسوی",
+        "آلمانی"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/fr-de.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/fr-de.tzf.gz"
+    },
+    {
+      "file": "zh.tzf",
+      "nameEn": "Chinese (Simplified, Traditional)",
+      "nameFa": "چینی",
+      "downloadMb": 37.2,
+      "langs": [
+        "zh-Hans",
+        "zh-Hant"
+      ],
+      "langNamesFa": [
+        "zh-Hans (ساده)",
+        "zh-Hant (سنتی)"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/zh.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/zh.tzf.gz"
+    },
+    {
+      "file": "tr-az.tzf",
+      "nameEn": "Turkish, Azerbaijani",
+      "nameFa": "ترکی استانبولی، آذربایجانی",
+      "downloadMb": 31.3,
+      "langs": [
+        "tr",
+        "az"
+      ],
+      "langNamesFa": [
+        "ترکی استانبولی",
+        "آذربایجانی"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/tr-az.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/tr-az.tzf.gz"
+    },
+    {
+      "file": "hi-mr-ur.tzf",
+      "nameEn": "Hindi, Marathi, Urdu",
+      "nameFa": "هندی، مراتی، اردو",
+      "downloadMb": 31.8,
+      "langs": [
+        "hi",
+        "hi-Deva",
+        "mr",
+        "mr-Deva",
+        "ur"
+      ],
+      "langNamesFa": [
+        "هندی",
+        "hi-Deva (دیواناگری)",
+        "مراتی",
+        "mr-Deva (دیواناگری)",
+        "اردو"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/hi-mr-ur.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/hi-mr-ur.tzf.gz"
+    },
+    {
+      "file": "pl-cs-sk.tzf",
+      "nameEn": "Polish, Czech, Slovak",
+      "nameFa": "لهستانی، چکی، اسلواکی",
+      "downloadMb": 31.8,
+      "langs": [
+        "pl",
+        "cs",
+        "sk"
+      ],
+      "langNamesFa": [
+        "لهستانی",
+        "چکی",
+        "اسلواکی"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/pl-cs-sk.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/pl-cs-sk.tzf.gz"
+    },
+    {
+      "file": "bg-sr-hr-bs-sl-mk.tzf",
+      "nameEn": "Bulgarian, Serbian, Croatian, Bosnian, Slovenian, Macedonian",
+      "nameFa": "بلغاری، صربی، صربی (لاتین)، کروات، بوسنیایی، اسلوونیایی، مقدونی",
+      "downloadMb": 35.8,
+      "langs": [
+        "bg",
+        "sr",
+        "sr_latn",
+        "hr",
+        "bs",
+        "sl",
+        "mk"
+      ],
+      "langNamesFa": [
+        "بلغاری",
+        "صربی",
+        "صربی (لاتین) (لاتین)",
+        "کروات",
+        "بوسنیایی",
+        "اسلوونیایی",
+        "مقدونی"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/bg-sr-hr-bs-sl-mk.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/bg-sr-hr-bs-sl-mk.tzf.gz"
+    },
+    {
+      "file": "ko.tzf",
+      "nameEn": "Korean",
+      "nameFa": "کره‌ای",
+      "downloadMb": 36,
+      "langs": [
+        "ko"
+      ],
+      "langNamesFa": [
+        "کره‌ای"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/ko.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/ko.tzf.gz"
+    },
+    {
+      "file": "vi.tzf",
+      "nameEn": "Vietnamese",
+      "nameFa": "ویتنامی",
+      "downloadMb": 35.1,
+      "langs": [
+        "vi"
+      ],
+      "langNamesFa": [
+        "ویتنامی"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/vi.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/vi.tzf.gz"
+    },
+    {
+      "file": "nl-sv-no-da-is-af.tzf",
+      "nameEn": "Dutch, Swedish, Norwegian, Danish, Icelandic, Afrikaans",
+      "nameFa": "هلندی، سوئدی، نروژی، دانمارکی، ایسلندی، آفریقایی",
+      "downloadMb": 36.5,
+      "langs": [
+        "nl",
+        "sv",
+        "no-Bokmål",
+        "no-Nynorsk",
+        "da",
+        "is",
+        "af"
+      ],
+      "langNamesFa": [
+        "هلندی",
+        "سوئدی",
+        "no-Bokmål (بوکمول)",
+        "no-Nynorsk (نینوشک)",
+        "دانمارکی",
+        "ایسلندی",
+        "آفریقایی"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/nl-sv-no-da-is-af.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/nl-sv-no-da-is-af.tzf.gz"
+    },
+    {
+      "file": "ja.tzf",
+      "nameEn": "Japanese (Standard, Hiragana, Katakana)",
+      "nameFa": "ژاپنی",
+      "downloadMb": 37,
+      "langs": [
+        "ja",
+        "ja-Hira",
+        "ja-Kana"
+      ],
+      "langNamesFa": [
+        "ژاپنی",
+        "ja-Hira (هیراگانا)",
+        "ja-Kana (کاتاکانا)"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/ja.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/ja.tzf.gz"
+    },
+    {
+      "file": "he.tzf",
+      "nameEn": "Hebrew",
+      "nameFa": "عبری",
+      "downloadMb": 36.1,
+      "langs": [
+        "he"
+      ],
+      "langNamesFa": [
+        "عبری"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/he.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/he.tzf.gz"
+    },
+    {
+      "file": "kk-ky.tzf",
+      "nameEn": "Kazakh, Kyrgyz",
+      "nameFa": "قزاقی، قرقیزی",
+      "downloadMb": 36,
+      "langs": [
+        "kk",
+        "ky"
+      ],
+      "langNamesFa": [
+        "قزاقی",
+        "قرقیزی"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/kk-ky.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/kk-ky.tzf.gz"
+    },
+    {
+      "file": "th-lo.tzf",
+      "nameEn": "Thai, Lao",
+      "nameFa": "تایلندی، لائوسی",
+      "downloadMb": 35.1,
+      "langs": [
+        "th",
+        "lo"
+      ],
+      "langNamesFa": [
+        "تایلندی",
+        "لائوسی"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/th-lo.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/th-lo.tzf.gz"
+    },
+    {
+      "file": "my.tzf",
+      "nameEn": "Burmese",
+      "nameFa": "برمه‌ای",
+      "downloadMb": 34.2,
+      "langs": [
+        "my"
+      ],
+      "langNamesFa": [
+        "برمه‌ای"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/my.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/my.tzf.gz"
+    },
+    {
+      "file": "gu-bn-pa-si-or-as.tzf",
+      "nameEn": "Gujarati, Bengali, Punjabi, Sinhala, Odia, Assamese",
+      "nameFa": "گجراتی، بنگالی، پنجابی، سینهالی، اودیا، آسامی",
+      "downloadMb": 36.5,
+      "langs": [
+        "gu",
+        "bn",
+        "pa",
+        "si",
+        "or",
+        "as"
+      ],
+      "langNamesFa": [
+        "گجراتی",
+        "بنگالی",
+        "پنجابی",
+        "سینهالی",
+        "اودیا",
+        "آسامی"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/gu-bn-pa-si-or-as.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/gu-bn-pa-si-or-as.tzf.gz"
+    },
+    {
+      "file": "ta-te-kn-ml.tzf",
+      "nameEn": "Tamil, Telugu, Kannada, Malayalam",
+      "nameFa": "تامیلی، تلوگو، کانادا، مالایالم",
+      "downloadMb": 37,
+      "langs": [
+        "ta",
+        "te",
+        "kn",
+        "ml"
+      ],
+      "langNamesFa": [
+        "تامیلی",
+        "تلوگو",
+        "کانادا",
+        "مالایالم"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/ta-te-kn-ml.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/ta-te-kn-ml.tzf.gz"
+    },
+    {
+      "file": "hu-fi-et.tzf",
+      "nameEn": "Hungarian, Finnish, Estonian",
+      "nameFa": "مجاری، فنلاندی، استونیایی",
+      "downloadMb": 36.2,
+      "langs": [
+        "hu",
+        "fi",
+        "et"
+      ],
+      "langNamesFa": [
+        "مجاری",
+        "فنلاندی",
+        "استونیایی"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/hu-fi-et.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/hu-fi-et.tzf.gz"
+    },
+    {
+      "file": "ro-sq.tzf",
+      "nameEn": "Romanian, Albanian",
+      "nameFa": "رومانیایی، آلبانیایی",
+      "downloadMb": 35.1,
+      "langs": [
+        "ro",
+        "sq"
+      ],
+      "langNamesFa": [
+        "رومانیایی",
+        "آلبانیایی"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/ro-sq.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/ro-sq.tzf.gz"
+    },
+    {
+      "file": "el.tzf",
+      "nameEn": "Greek",
+      "nameFa": "یونانی",
+      "downloadMb": 34.2,
+      "langs": [
+        "el"
+      ],
+      "langNamesFa": [
+        "یونانی"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/el.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/el.tzf.gz"
+    },
+    {
+      "file": "ka-hy.tzf",
+      "nameEn": "Georgian, Armenian",
+      "nameFa": "گرجی، ارمنی",
+      "downloadMb": 35.1,
+      "langs": [
+        "ka",
+        "hy"
+      ],
+      "langNamesFa": [
+        "گرجی",
+        "ارمنی"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/ka-hy.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/ka-hy.tzf.gz"
+    },
+    {
+      "file": "yue.tzf",
+      "nameEn": "Cantonese",
+      "nameFa": "کانتونی",
+      "downloadMb": 37.9,
+      "langs": [
+        "yue"
+      ],
+      "langNamesFa": [
+        "کانتونی"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/yue.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/yue.tzf.gz"
+    },
+    {
+      "file": "lt-lv.tzf",
+      "nameEn": "Lithuanian, Latvian",
+      "nameFa": "لیتوانیایی، لتونیایی",
+      "downloadMb": 35.1,
+      "langs": [
+        "lt",
+        "lv"
+      ],
+      "langNamesFa": [
+        "لیتوانیایی",
+        "لتونیایی"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/lt-lv.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/lt-lv.tzf.gz"
+    },
+    {
+      "file": "ku.tzf",
+      "nameEn": "Kurdish (Kurmanji, Sorani)",
+      "nameFa": "کردی",
+      "downloadMb": 35.1,
+      "langs": [
+        "ku-Kurmanji",
+        "ku-Sorani"
+      ],
+      "langNamesFa": [
+        "کردی",
+        "کردی"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/ku.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/ku.tzf.gz"
+    },
+    {
+      "file": "tt-ba.tzf",
+      "nameEn": "Tatar, Bashkir",
+      "nameFa": "تاتاری، باشقیری",
+      "downloadMb": 36,
+      "langs": [
+        "tt",
+        "ba"
+      ],
+      "langNamesFa": [
+        "تاتاری",
+        "باشقیری"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/tt-ba.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/tt-ba.tzf.gz"
+    },
+    {
+      "file": "mn.tzf",
+      "nameEn": "Mongolian",
+      "nameFa": "مغولی",
+      "downloadMb": 35,
+      "langs": [
+        "mn"
+      ],
+      "langNamesFa": [
+        "مغولی"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/mn.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/mn.tzf.gz"
+    },
+    {
+      "file": "tg.tzf",
+      "nameEn": "Tajik",
+      "nameFa": "تاجیکی",
+      "downloadMb": 35,
+      "langs": [
+        "tg"
+      ],
+      "langNamesFa": [
+        "تاجیکی"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/tg.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/tg.tzf.gz"
+    },
+    {
+      "file": "tk.tzf",
+      "nameEn": "Turkmen",
+      "nameFa": "ترکمنی",
+      "downloadMb": 35,
+      "langs": [
+        "tk"
+      ],
+      "langNamesFa": [
+        "ترکمنی"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/tk.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/tk.tzf.gz"
+    },
+    {
+      "file": "am.tzf",
+      "nameEn": "Amharic",
+      "nameFa": "امهری",
+      "downloadMb": 35,
+      "langs": [
+        "am"
+      ],
+      "langNamesFa": [
+        "امهری"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/am.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/am.tzf.gz"
+    },
+    {
+      "file": "be.tzf",
+      "nameEn": "Belarusian",
+      "nameFa": "بلاروسی",
+      "downloadMb": 35.1,
+      "langs": [
+        "be"
+      ],
+      "langNamesFa": [
+        "بلاروسی"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/be.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/be.tzf.gz"
+    },
+    {
+      "file": "bn.tzf",
+      "nameEn": "Bengali",
+      "nameFa": "بنگالی",
+      "downloadMb": 34.2,
+      "langs": [
+        "bn"
+      ],
+      "langNamesFa": [
+        "بنگالی"
+      ],
+      "bundled": false,
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/bn.tzf.gz",
+      "urlFallback": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/models/bn.tzf.gz"
+    }
+  ],
+  "modelOf": {
+    "en": 0,
+    "ru": 0,
+    "uk": 0,
+    "es": 1,
+    "it": 1,
+    "pt": 1,
+    "uz": 2,
+    "fa": 3,
+    "km": 4,
+    "id": 6,
+    "ms": 6,
+    "fr": 7,
+    "de": 7,
+    "zh": 8,
+    "tr": 9,
+    "az": 9,
+    "hi": 10,
+    "mr": 10,
+    "ur": 10,
+    "pl": 11,
+    "cs": 11,
+    "sk": 11,
+    "bg": 12,
+    "sr": 12,
+    "hr": 12,
+    "bs": 12,
+    "sl": 12,
+    "mk": 12,
+    "ko": 13,
+    "vi": 14,
+    "nl": 15,
+    "sv": 15,
+    "no": 15,
+    "nn": 15,
+    "da": 15,
+    "is": 15,
+    "af": 15,
+    "ja": 16,
+    "he": 17,
+    "kk": 18,
+    "ky": 18,
+    "gu": 21,
+    "bn": 21,
+    "pa": 21,
+    "si": 21,
+    "or": 21,
+    "as": 21,
+    "ta": 22,
+    "te": 22,
+    "kn": 22,
+    "ml": 22,
+    "hu": 23,
+    "fi": 23,
+    "et": 23,
+    "ro": 24,
+    "sq": 24,
+    "el": 25,
+    "ka": 26,
+    "hy": 26,
+    "lt": 28,
+    "lv": 28,
+    "kmr": 29,
+    "ckb": 29,
+    "ku": 29,
+    "tt": 30,
+    "ba": 30,
+    "mn": 31,
+    "tg": 32,
+    "tk": 33
+  },
+  "lidAt": [
+    [
+      1,
+      0.85
+    ],
+    [
+      2,
+      0.75
+    ],
+    [
+      5,
+      0.6
+    ],
+    [
+      10,
+      0.6
+    ],
+    [
+      20,
+      0.6
+    ]
+  ],
+  "languagesFa": {
+    "en": "انگلیسی",
+    "ru": "روسی",
+    "uk": "اوکراینی",
+    "es": "اسپانیایی",
+    "it": "ایتالیایی",
+    "pt": "پرتغالی",
+    "uz": "ازبکی",
+    "fa": "فارسی",
+    "km": "خمری",
+    "ar": "عربی",
+    "id": "اندونزیایی",
+    "ms": "مالایی",
+    "fr": "فرانسوی",
+    "de": "آلمانی",
+    "zh": "چینی",
+    "tr": "ترکی استانبولی",
+    "az": "آذربایجانی",
+    "hi": "هندی",
+    "mr": "مراتی",
+    "ur": "اردو",
+    "pl": "لهستانی",
+    "cs": "چکی",
+    "sk": "اسلواکی",
+    "bg": "بلغاری",
+    "sr": "صربی",
+    "sr_latn": "صربی (لاتین)",
+    "hr": "کروات",
+    "bs": "بوسنیایی",
+    "sl": "اسلوونیایی",
+    "mk": "مقدونی",
+    "gu": "گجراتی",
+    "bn": "بنگالی",
+    "pa": "پنجابی",
+    "si": "سینهالی",
+    "or": "اودیا",
+    "as": "آسامی",
+    "ta": "تامیلی",
+    "te": "تلوگو",
+    "kn": "کانادا",
+    "ml": "مالایالم",
+    "hu": "مجاری",
+    "fi": "فنلاندی",
+    "et": "استونیایی",
+    "ro": "رومانیایی",
+    "sq": "آلبانیایی",
+    "el": "یونانی",
+    "ka": "گرجی",
+    "hy": "ارمنی",
+    "yue": "کانتونی",
+    "lt": "لیتوانیایی",
+    "lv": "لتونیایی",
+    "ku": "کردی",
+    "kmr": "کرمانجی",
+    "ckb": "سورانی",
+    "tt": "تاتاری",
+    "ba": "باشقیری",
+    "mn": "مغولی",
+    "tg": "تاجیکی",
+    "tk": "ترکمنی",
+    "am": "امهری",
+    "be": "بلاروسی",
+    "nl": "هلندی",
+    "sv": "سوئدی",
+    "no": "نروژی",
+    "nn": "نروژی نو",
+    "da": "دانمارکی",
+    "is": "ایسلندی",
+    "af": "آفریقایی",
+    "ja": "ژاپنی",
+    "he": "عبری",
+    "kk": "قزاقی",
+    "ky": "قرقیزی",
+    "th": "تایلندی",
+    "lo": "لائوسی",
+    "my": "برمه‌ای",
+    "ko": "کره‌ای",
+    "vi": "ویتنامی"
+  },
+  "variantsFa": {
+    "uz-Latn": "لاتین",
+    "uz-Latin-Russian": "لاتین و روسی",
+    "uz-Cyrl": "سیریلیک",
+    "ar-EG": "مصری",
+    "ar-Levantine": "شامی",
+    "ar-Gulf": "خلیجی",
+    "ar-IQ": "عراقی",
+    "ar-MA": "مراکشی",
+    "ar-DZ": "الجزایری",
+    "ar-TN": "تونسی",
+    "ar-LY": "لیبیایی",
+    "ar-SD": "سودانی",
+    "ar-YE": "یمنی",
+    "ar-MR": "موریتانی",
+    "zh-Hans": "ساده",
+    "zh-Hant": "سنتی",
+    "hi-Deva": "دیواناگری",
+    "mr-Deva": "دیواناگری",
+    "sr_latn": "لاتین",
+    "no-Bokmål": "بوکمول",
+    "no-Nynorsk": "نینوشک",
+    "ja-Hira": "هیراگانا",
+    "ja-Kana": "کاتاکانا"
+  }
+}

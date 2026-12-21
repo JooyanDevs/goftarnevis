@@ -1,0 +1,12 @@
+node_modules/
+dist/
+tests/.tmp/
+.impeccable/
+*.log
+*.part
+*.tmp
+tools/t3-patch/watcher.log
+app/vendor/*.wasm
+app/vendor/*.gz
+app/assets/models/*.gz
+app/renderer/engine/API.md.bak
