@@ -21,7 +21,8 @@ function run(cmd, args, opts = {}) {
 }
 
 async function main() {
-  const { packager } = require(path.join(APP_DIR, 'node_modules', '@electron', 'packager'));
+  const appRequire = require('module').createRequire(path.join(APP_DIR, 'package.json'));
+  const { packager } = appRequire('@electron/packager');
   const electronPkg = JSON.parse(fs.readFileSync(path.join(APP_DIR, 'node_modules', 'electron', 'package.json'), 'utf8'));
   fs.mkdirSync(DIST, { recursive: true });
   console.log(`Packaging GoftarNevis ${version} with Electron ${electronPkg.version} ...`);

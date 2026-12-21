@@ -281,7 +281,7 @@ async function restartLocalServer() {
     return serverStatus;
   }
   try {
-    const { createLocalServer } = require(path.join(APP_DIR, '..', 'server', 'local-server.cjs'));
+    const { createLocalServer } = require(path.join(APP_DIR, 'server', 'local-server.cjs'));
     localServer = createLocalServer({
       port: settings.localServerPort, vendorDir: VENDOR_RUNTIME_DIR, modelsDir: MODELS_DIR, catalog,
       getDefaultModel: () => settings.defaultModel, log: (m) => log('[server] ' + m),

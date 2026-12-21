@@ -24,7 +24,7 @@ function run(cmd, args, opts = {}) {
 // 1) commit + push source + tag to GitHub and GitLab (remotes: origin=GitHub, gitlab=GitLab when present)
 const remotes = spawnSync('git', ['remote'], { cwd: ROOT, encoding: 'utf8' }).stdout.split(/\s+/).filter(Boolean);
 if (remotes.length) {
-  run('git', ['add', '-A']);
+  run('git', ['add', '--', '.gitignore', 'LICENSE', 'README.md', 'PRODUCT.md', 'DESIGN.md', 'docs', 'app', 'tools', 'installer', 'tests']);
   const st = spawnSync('git', ['status', '--porcelain'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
   if (st) run('git', ['commit', '-m', `release: ${tag}`]);
   for (const remote of remotes) run('git', ['push', remote, 'HEAD:main']);
@@ -37,6 +37,8 @@ const view = spawnSync('gh', ['release', 'view', tag, '--repo', 'JooyanDevs/goft
 if (view.status === 0) {
   run('gh', ['release', 'upload', tag, installer, manifest, '--repo', 'JooyanDevs/goftarnevis', '--clobber']);
 } else {
-  run('gh', ['release', 'create', tag, installer, manifest, '--repo', 'JooyanDevs/goftarnevis', '--title', `گفتارنویس ${version}`, '--notes', notes, '--latest']);
+  const notesFile = path.join(ROOT, 'dist', 'release-notes.md');
+  fs.writeFileSync(notesFile, notes, 'utf8');
+  run('gh', ['release', 'create', tag, installer, manifest, '--repo', 'JooyanDevs/goftarnevis', '--title', `گفتارنویس ${version}`, '--notes-file', notesFile, '--latest']);
 }
 console.log(GREEN + `released ${tag}` + RESET);

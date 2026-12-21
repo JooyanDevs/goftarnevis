@@ -87,7 +87,7 @@ app\node_modules\.bin\electron.cmd tests\engine\run-renderer-test.cjs
 | `app/renderer/` | رابط کاربری فارسی (HTML/CSS/JS) و موتور WASM در `renderer/engine/` |
 | `app/engine/node-engine.cjs` | همان موتور TinyASR در Node برای سرور محلی |
 | `app/catalog.json` | فهرست بسته‌های زبانی (تولید با `tools/build-catalog.cjs`) |
-| `server/local-server.cjs` | سرور سازگار با OpenAI روی `127.0.0.1:47821` |
+| `app/server/local-server.cjs` | سرور سازگار با OpenAI روی `127.0.0.1:47821` |
 | `tools/` | ساخت، انتشار، دانلود دارایی‌ها، وصلهٔ T3 Code، ساخت آیکون |
 | `installer/GoftarNevis.iss` | نصب‌کنندهٔ Inno Setup |
 | `PRODUCT.md`, `DESIGN.md` | سند محصول و سند طراحی |
